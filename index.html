@@ -109,7 +109,7 @@
           <option value="old" data-i18n="sort_old"></option>
         </select>
         <button type="button" class="btn-sm" id="copy" data-i18n="copy"></button>
-        <button type="button" class="btn-sm" id="csv" data-i18n="csv"></button>
+        <button type="button" class="btn-sm" id="exportBtn" data-i18n="dl"></button>
       </div>
       <p class="count mono" id="count"></p>
       <ul id="list" class="list"></ul>
@@ -127,28 +127,48 @@
     </div>
   </footer>
 
-  <dialog class="modal" id="csvModal" aria-labelledby="csvTitle">
-    <form class="modal__box" id="csvForm" autocomplete="off">
+  <dialog class="modal" id="exportModal" aria-labelledby="expTitle">
+    <form class="modal__box" id="exportForm" autocomplete="off">
       <div class="modal__bar">
-        <span class="mono">$ export --csv</span>
-        <button type="button" class="chip-btn chip-btn--icon" id="csvX" data-i18n-aria="csv_close">
+        <span class="mono">$ export</span>
+        <button type="button" class="chip-btn chip-btn--icon" id="expX" data-i18n-aria="exp_close">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
-      <h2 id="csvTitle" data-i18n="csv_t"></h2>
-      <p class="modal__lead" data-i18n="csv_d"></p>
+      <h2 id="expTitle" data-i18n="exp_t"></h2>
+      <p class="modal__lead" data-i18n="exp_d"></p>
+
+      <fieldset class="seg">
+        <legend class="modal__label" data-i18n="exp_fmt"></legend>
+        <label class="seg__opt"><input type="radio" name="fmt" value="xlsx" id="fmtXlsx"><span><b>Excel (.xlsx)</b><small data-i18n="fmt_xlsx_s"></small></span></label>
+        <label class="seg__opt"><input type="radio" name="fmt" value="csv" id="fmtCsv"><span><b>CSV (.csv)</b><small data-i18n="fmt_csv_s"></small></span></label>
+      </fieldset>
+
       <dl class="modal__meta">
-        <div><dt data-i18n="csv_list"></dt><dd id="csvList"></dd></div>
-        <div><dt data-i18n="csv_rows"></dt><dd class="mono" id="csvRows"></dd></div>
-        <div><dt data-i18n="csv_cols"></dt><dd class="mono">username, link, date</dd></div>
+        <div><dt data-i18n="exp_list"></dt><dd id="expList"></dd></div>
+        <div><dt data-i18n="exp_rows"></dt><dd class="mono" id="expRows"></dd></div>
+        <div><dt data-i18n="exp_cols"></dt><dd class="mono" id="expCols"></dd></div>
       </dl>
-      <label class="modal__label" for="csvName" data-i18n="csv_name"></label>
-      <div class="field"><input id="csvName" type="text" spellcheck="false" maxlength="80"><span class="mono">.csv</span></div>
-      <p class="modal__label" data-i18n="csv_prev"></p>
-      <pre class="modal__pre mono" id="csvPrev"></pre>
+
+      <label class="modal__label" for="expName" data-i18n="exp_name"></label>
+      <div class="field"><input id="expName" type="text" spellcheck="false" maxlength="80"><span class="mono" id="expExt">.xlsx</span></div>
+
+      <div id="expSepRow" hidden>
+        <label class="modal__label" for="expSep" data-i18n="exp_sep"></label>
+        <select id="expSep" class="modal__select">
+          <option value=";" data-i18n="sep_semi"></option>
+          <option value="," data-i18n="sep_comma"></option>
+        </select>
+        <p class="modal__hint" data-i18n="exp_sep_hint"></p>
+      </div>
+
+      <p class="modal__label" data-i18n="exp_prev"></p>
+      <div class="modal__tbl" id="expPreTbl"></div>
+      <pre class="modal__pre mono" id="expPreCsv" hidden></pre>
+
       <div class="modal__actions">
-        <button type="button" class="btn-sm" id="csvCancel" data-i18n="csv_cancel"></button>
-        <button type="submit" class="btn-primary" id="csvGo" data-i18n="csv_go"></button>
+        <button type="button" class="btn-sm" id="expCancel" data-i18n="exp_cancel"></button>
+        <button type="submit" class="btn-primary" id="expGo" data-i18n="exp_go"></button>
       </div>
     </form>
   </dialog>

@@ -360,3 +360,24 @@ html[data-theme='light'] .modal::backdrop { background: rgba(15, 23, 42, .35); }
   .modal__actions .btn-sm, .modal__actions .btn-primary { flex: 1 1 auto; }
 }
 @media (prefers-reduced-motion: reduce) { .modal[open], .modal[open]::backdrop { animation: none; } .toast { transition: none; } }
+
+/* ---------- Modal ekspor: pilihan format, pratinjau tabel ---------- */
+.seg { border: 0; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; min-width: 0; }
+.seg legend { padding: 0; margin-bottom: .4rem; }
+.seg__opt { position: relative; display: block; min-width: 0; }
+.seg__opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg__opt > span { display: block; height: 100%; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transition: border-color .25s, box-shadow .25s; }
+.seg__opt b { display: block; font-size: .92rem; }
+.seg__opt small { display: block; color: var(--muted); font-size: .76rem; line-height: 1.4; margin-top: .2rem; }
+.seg__opt input:checked + span { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.seg__opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.modal__select { width: 100%; margin-bottom: .4rem; border-radius: 999px; }
+.modal__hint { margin: 0 0 1rem; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+.modal__tbl { margin: 0 0 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; background: var(--surface); }
+.modal__tbl[hidden], .modal__pre[hidden], #expSepRow[hidden] { display: none; }
+.modal__tbl table { width: 100%; border-collapse: collapse; font: 400 .72rem var(--font-mono); white-space: nowrap; }
+.modal__tbl th { text-align: left; padding: .5rem .65rem; background: var(--bg); color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--accent); }
+.modal__tbl td { padding: .42rem .65rem; border-top: 1px solid var(--line); }
+.modal__tbl td:first-child { text-align: center; color: var(--muted); }
+.modal__tbl td.lnk { color: var(--accent); text-decoration: underline; max-width: 13rem; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 420px) { .seg { grid-template-columns: 1fr; } }
