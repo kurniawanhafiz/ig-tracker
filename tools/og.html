@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IG Tracker OG</title>
+<!-- Sumber gambar OG (1200x630). Render ke ../img/og.png: node tools/build_og.js atau screenshot 1200x630 -->
+<style>
+  :root { --bg:#0a0d12; --surface:#10161e; --line:rgba(148,170,200,.16); --text:#e6edf3; --muted:#8b98a8; --accent:#38d6ff; --ok:#3ddc97; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--bg); }
+  body {
+    position: relative; font-family: 'DejaVu Sans', 'Segoe UI', Arial, sans-serif; color: var(--text);
+    background:
+      radial-gradient(700px 420px at 88% 0%, rgba(56,214,255,.20), transparent 70%),
+      radial-gradient(520px 380px at 0% 100%, rgba(79,140,255,.12), transparent 70%),
+      linear-gradient(rgba(148,170,200,.06) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, rgba(148,170,200,.06) 1px, transparent 1px) 0 0 / 40px 40px,
+      var(--bg);
+  }
+  .mono { font-family: 'DejaVu Sans Mono', 'JetBrains Mono', Consolas, monospace; }
+  .brand { position: absolute; left: 84px; top: 64px; display: flex; align-items: center; gap: 18px; }
+  .brand img { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--accent); object-fit: cover; }
+  .brand b { font-size: 28px; font-weight: 700; }
+  .brand b i { font-style: normal; color: var(--accent); }
+  .brand span { font-size: 24px; color: var(--muted); }
+  .eyebrow { position: absolute; left: 84px; top: 214px; font-size: 26px; color: var(--accent); }
+  h1 { position: absolute; left: 84px; top: 262px; width: 640px; font-size: 58px; line-height: 1.12; letter-spacing: -1.5px; white-space: nowrap; font-weight: 700; }
+  .lead { position: absolute; left: 84px; top: 424px; width: 560px; font-size: 26px; line-height: 1.5; color: var(--muted); }
+  .url { position: absolute; left: 84px; bottom: 52px; font-size: 24px; color: var(--muted); }
+  .term {
+    position: absolute; right: 72px; top: 150px; width: 430px; border: 1px solid var(--line); border-radius: 18px;
+    background: linear-gradient(180deg, #121a24, var(--surface)); overflow: hidden; box-shadow: 0 30px 80px -30px rgba(56,214,255,.35);
+  }
+  .bar { display: flex; align-items: center; gap: 9px; padding: 15px 20px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.02); }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; }
+  .bar i:nth-child(1){background:#ff5f6d} .bar i:nth-child(2){background:#ffbd4a} .bar i:nth-child(3){background:#3ddc97}
+  .bar span { margin-left: 10px; font-size: 16px; color: var(--muted); }
+  .body { padding: 22px 24px 8px; font-size: 20px; line-height: 1.85; }
+  .body .p { color: var(--accent); } .body .ok { color: var(--ok); } .body .dim { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 24px 26px; }
+  .chip { font-size: 17px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { border-color: var(--accent); color: var(--accent); background: rgba(56,214,255,.08); }
+  .badge { position: absolute; right: 72px; bottom: 52px; display: flex; align-items: center; gap: 12px; font-size: 20px; color: var(--text); padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+  .badge i { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 12px var(--ok); }
+</style>
+</head>
+<body>
+  <div class="brand mono"><img src="../img/avatar-sm.webp" alt=""><b>kurniawan<i>.hafiz</i></b><span>/ ig-tracker</span></div>
+  <p class="eyebrow mono">$ ig-tracker --local</p>
+  <h1>Who doesn't<br>follow you back?</h1>
+  <p class="lead">Upload your Instagram data export and see the answer in seconds.</p>
+  <p class="url mono">igt.kurniawanhafiz.web.id</p>
+
+  <div class="term mono">
+    <div class="bar"><i></i><i></i><i></i><span>hafiz@ig-tracker:~$</span></div>
+    <div class="body">
+      <div><span class="p">$</span> unzip instagram-export.zip</div>
+      <div><span class="p">&gt;</span> following.json <span class="dim">...</span> <span class="ok">ok</span></div>
+      <div><span class="p">&gt;</span> followers_1.json <span class="dim">...</span> <span class="ok">ok</span></div>
+      <div><span class="p">&gt;</span> comparing lists <span class="dim">...</span> <span class="ok">done</span></div>
+    </div>
+    <div class="chips"><span class="chip on">Don't follow back</span><span class="chip">Mutual</span><span class="chip">New followers</span><span class="chip">Unfollowed you</span></div>
+  </div>
+  <div class="badge mono"><i></i>100% in your browser</div>
+</body>
+</html>
